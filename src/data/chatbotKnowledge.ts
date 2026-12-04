@@ -67,7 +67,7 @@ export function answerFor(intent: Intent): string {
     case 'education':
       return education.map((e) => `${e.title} — ${e.issuer}`).join(' · ')
     case 'availability':
-      return profile.tag + '. Use the "Get in touch" option and I\'ll pass your details along directly.'
+      return 'Use the "Get in touch" option and I\'ll pass your details along directly.'
     case 'contact':
       return `Happy to connect you — I'll grab a few details and make sure ${profile.name.split(' ')[0]} gets them directly.`
     case 'thanks':
