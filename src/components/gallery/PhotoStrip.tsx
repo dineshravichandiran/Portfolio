@@ -6,8 +6,11 @@ import type { GalleryItem } from '../../data/gallery'
 interface Props {
   items: GalleryItem[]
   label: string
-  // Auto-scroll speed in pixels per second.
+  // Auto-scroll speed in pixels per second. Only used when autoScroll is on.
   speed?: number
+  // Off by default: the strip stays put so visitors can read each photo, and
+  // moves only when they scroll, swipe, drag or use the arrows.
+  autoScroll?: boolean
   // 'large' is for the band near the top of the page.
   size?: 'normal' | 'large'
   // Replaces the small caption with a fuller heading that shares a row with the arrows.
@@ -18,11 +21,11 @@ interface Props {
 
 const RESUME_AFTER_MS = 2500
 
-// A shop-window style strip: it drifts left on its own, pauses the moment a
-// visitor hovers, touches or tabs into it, and can be swiped, dragged or
-// stepped with the arrows. The photos are rendered twice so the loop never
-// shows a seam. Nothing moves by itself for visitors who prefer reduced motion.
-export default function PhotoStrip({ items, label, speed = 38, size = 'normal', header, direction = 'left' }: Props) {
+// A shop-window style strip that stays put so each photo can be read: it
+// moves only when the visitor swipes, drags, scrolls or steps with the
+// arrows (a caller can opt back into auto-drift with autoScroll). The photos
+// are rendered twice so manual scrolling never shows a seam.
+export default function PhotoStrip({ items, label, speed = 38, size = 'normal', header, direction = 'left', autoScroll = false }: Props) {
   const scroller = useRef<HTMLDivElement>(null)
   const pos = useRef(0)
   const paused = useRef(false)
@@ -71,10 +74,14 @@ export default function PhotoStrip({ items, label, speed = 38, size = 'normal', 
       else if (pos.current <= 0) pos.current += half
       el.scrollLeft = pos.current
     }
-    raf = requestAnimationFrame((t) => {
-      last = t
-      raf = requestAnimationFrame(tick)
-    })
+    // No motion on its own unless a caller opts in: the drift loop starts
+    // only with autoScroll, so photos stay readable by default.
+    if (autoScroll) {
+      raf = requestAnimationFrame((t) => {
+        last = t
+        raf = requestAnimationFrame(tick)
+      })
+    }
 
     // Keep the loop seamless when someone scrolls by hand: wrap at either end.
     const onScroll = () => {
@@ -98,7 +105,7 @@ export default function PhotoStrip({ items, label, speed = 38, size = 'normal', 
       el.removeEventListener('scroll', onScroll)
       io.disconnect()
     }
-  }, [reduced, speed, direction])
+  }, [reduced, speed, direction, autoScroll])
 
   function step(direction: 1 | -1) {
     const el = scroller.current
