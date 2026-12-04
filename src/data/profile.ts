@@ -9,7 +9,6 @@ export const profile = {
   email: 'dineshravichandiran0808@gmail.com',
   headline: 'I make production failures rare, then rarer.',
   lede: `SRE-focused engineer with ${getYearsExperienceLabel()} years keeping enterprise SaaS platforms running 24×7 on AWS & Azure for 50+ Fortune 500 customers. 99.9% uptime and a 30% MTTR cut, plus self-directed builds in AIOps, Kubernetes self-healing, and infrastructure as code.`,
-  tag: 'Open to cloud, reliability and AIOps roles, especially where AI agents help run production',
   now: "Currently a Cloud Services Specialist NOC Engineer (since September 2026), running 24×7 production operations across enterprise PLM, IIoT, and microservice infrastructure on AKS. Earlier this year I authored a memory-optimization runbook for clustered PLM nodes that's now the standard referenced by the org-wide NOC memory-alert runbook. I presented its business impact directly to management. I keep growing through an MBA in Information Systems & Analytics, hands-on labs, and continuous self-study.",
   stats: [
     { value: experience.value, suffix: '+', decimals: experience.decimals, label: 'Years' },
