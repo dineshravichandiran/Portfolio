@@ -39,8 +39,8 @@ export default function Achievements() {
     const cleanups: (() => void)[] = []
 
     // Signature move for this section: bold headline + an underline bar that
-    // draws in, sliding in from the right — replayed every time it crosses
-    // into or out of view, either scroll direction.
+    // draws in, sliding in from the right. Once shown, items stay put and
+    // readable; nothing hides again when the visitor scrolls on.
     function wire(container: HTMLDivElement | null) {
       if (!container) return
       const items = Array.from(container.children) as HTMLElement[]
@@ -55,20 +55,10 @@ export default function Achievements() {
           if (bar) gsap.to(bar, { scaleX: 1, duration: 0.6, delay: 0.18, ease: 'power2.out', overwrite: true })
         })
       }
-      const leave = (batch: Element[]) => {
-        gsap.to(batch, { opacity: 0, x: 40, duration: 0.35, ease: 'power1.in', stagger: 0.04, overwrite: true })
-        batch.forEach((el) => {
-          const bar = (el as HTMLElement).querySelector('.achv-bar')
-          if (bar) gsap.to(bar, { scaleX: 0, duration: 0.3, ease: 'power1.in', overwrite: true })
-        })
-      }
-
       const batches = ScrollTrigger.batch(items, {
         start: 'top 90%',
         onEnter: enter,
         onEnterBack: enter,
-        onLeave: leave,
-        onLeaveBack: leave,
       })
       cleanups.push(() => batches.forEach((t) => t.kill()))
     }
