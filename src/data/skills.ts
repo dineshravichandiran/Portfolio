@@ -117,13 +117,6 @@ export const toolCategories: ToolCategory[] = [
       { label: 'LLM & Agent Workflows', learning: true },
     ],
   },
-  {
-    title: 'Building Toward (In-Demand Skills)',
-    badges: [
-      { label: 'CKA (Kubernetes)', icon: 'https://cdn.simpleicons.org/kubernetes', learning: true },
-      { label: 'AWS SAA Prep', learning: true },
-    ],
-  },
 ]
 
 /**
