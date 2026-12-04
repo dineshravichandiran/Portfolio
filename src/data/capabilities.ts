@@ -12,7 +12,7 @@ export const capabilities: Capability[] = [
     title: 'Reliability',
     tagline: '24×7 · Incident Response · RCA',
     bar: 'On-Call · Fast Triage · Escalate Smart',
-    stat: { value: '~30%', label: 'smaller alert queue' },
+    stat: { value: '30%', label: 'MTTR cut' },
   },
   {
     title: 'Automation',
